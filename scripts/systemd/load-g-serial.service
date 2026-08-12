@@ -1,0 +1,10 @@
+[Unit]
+Description=Auto load USB Gadget Serial Driver
+After=multi-user.target
+
+[Service]
+Type=oneshot
+ExecStart=/sbin/modprobe g_serial
+
+[Install]
+WantedBy=multi-user.target

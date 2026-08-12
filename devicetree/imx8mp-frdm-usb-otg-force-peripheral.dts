@@ -1,0 +1,22 @@
+/*
+ * imx8mp-frdm-usb-otg-force-peripheral.dts
+ *
+ * Phuong an du phong khi PTN5110/TCPM khong tu chuyen sang device duoc
+ * (vi du gap loi "Permission denied" tren /sys/class/usb_role/.../role
+ * do IC Type-C khong bat tay duoc dien ap chan CC). Ep cung controller
+ * lam Slave/Device vinh vien - khong con kha nang lam Host qua cong nay.
+ *
+ * Dung file nay CHI khi thuc su khong can DRP (khong bao gio muon
+ * cong nay lam Host). Neu can ca 2 chieu, dung
+ * imx8mp-frdm-usb-otg-drp-overlay.dts thay vi file nay.
+ */
+
+/dts-v1/;
+/plugin/;
+
+&usb_dwc3_0 {
+	dr_mode = "peripheral"; /* Ep cung bo dieu khien lam Slave/Device */
+	snps,dis-u1-entry-quirk;
+	snps,dis-u2-entry-quirk;
+	status = "okay";
+};
